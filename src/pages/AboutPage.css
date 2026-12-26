@@ -16,7 +16,7 @@
 .sobre-hero > p {
   max-width: 58ch;
   margin: 24px auto 28px;
-  font-size: clamp(1.06rem, 1.35vw, 1.25rem);
+  font-size: var(--text-lead);
 }
 
 .sobre-hero__actions {
@@ -58,7 +58,7 @@
   gap: 1.1em;
   max-width: 62ch;
   margin: clamp(28px, 3.4vw, 48px) auto 0;
-  font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+  font-size: var(--text-lead);
   line-height: 1.6;
 }
 
@@ -89,11 +89,11 @@
 .makes__list dd {
   max-width: 32ch;
   margin: 10px auto 0;
-  font-size: 1.06rem;
+  font-size: var(--text);
 }
 
 .meaning__facts a {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--wine);
 }
 
@@ -130,7 +130,7 @@
 .story p {
   max-width: 44ch;
   margin: 10px auto 0;
-  font-size: 1.06rem;
+  font-size: var(--text);
 }
 
 .menu-photos {
@@ -167,7 +167,7 @@
 .process li p {
   max-width: 50ch;
   margin: 12px auto 0;
-  font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+  font-size: var(--text-lead);
 }
 
 @media (hover: hover) {

@@ -80,7 +80,7 @@ export default function AboutPage() {
         gsap.to(el, { y: [-50, -24, 0, -24, -50][i], ease: 'none', scrollTrigger: { trigger: '.sobre-hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
       });
       gsap.utils.toArray('.process li').forEach((el) => {
-        gsap.fromTo(el, { opacity: 0.28 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'top 52%', scrub: 0.3 } });
+        gsap.fromTo(el, { opacity: 0.45 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'top 52%', scrub: 0.3 } });
       });
       gsap.fromTo('.menu-photos img', { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.menu-photos', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
     }, root);

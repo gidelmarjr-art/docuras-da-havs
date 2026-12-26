@@ -74,7 +74,7 @@
 
 .hero__lede {
   margin: 14px 0 24px;
-  font-size: 1.06rem;
+  font-size: var(--text);
   line-height: 1.5;
 }
 
@@ -88,6 +88,7 @@
   position: absolute;
   right: var(--gutter);
   bottom: clamp(28px, 5svh, 52px);
+  max-width: 17ch;
   text-align: right;
   line-height: 1.5;
 }
@@ -104,7 +105,7 @@
   position: absolute;
   left: calc(56.8% - min(32svh, 21vw) - 128px);
   top: 50svh;
-  width: clamp(118px, 10vw, 150px);
+  width: clamp(130px, 11vw, 164px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -120,8 +121,8 @@
 .hero__badge span {
   position: relative;
   text-align: center;
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.15;
   color: var(--wine);
 }
@@ -166,7 +167,7 @@
 
 .hero__inside p {
   margin: 20px 0 28px;
-  font-size: 1.1rem;
+  font-size: var(--text);
   line-height: 1.55;
 }
 
@@ -204,9 +205,9 @@
 }
 
 .callout__text {
-  width: 210px;
-  margin-top: -0.85em;
-  font-size: 1rem;
+  width: 240px;
+  margin-top: -0.8em;
+  font-size: 1.125rem;
   line-height: 1.35;
 }
 
@@ -240,16 +241,19 @@
   .hero__lede {
     max-width: 34ch;
     margin: 10px auto 18px;
-    font-size: 1rem;
+    font-size: 1.125rem;
   }
 
   .hero__actions {
     justify-content: center;
     flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .hero__actions .btn {
-    padding-inline: 18px;
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: clamp(0.95rem, 4.3vw, 1.125rem);
   }
 
   .hero__note,
@@ -261,11 +265,11 @@
   .hero__badge {
     left: 10px;
     top: 27svh;
-    width: 92px;
+    width: 104px;
   }
 
   .hero__badge span {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
   }
 
   .hero__badge b {
@@ -300,7 +304,7 @@
 
   .callout__text {
     width: 31vw;
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   .callout__text strong {
@@ -313,7 +317,7 @@
   }
 }
 
-@media (min-width: 860px) and (max-width: 1240px) {
+@media (min-width: 860px) and (max-width: 1439px), (min-width: 860px) and (max-height: 780px) {
   .hero__float--a,
   .hero__float--b,
   .hero__float--d {
@@ -325,16 +329,18 @@
     right: var(--gutter);
     top: 48svh;
   }
-
-  .hero__note {
-    max-width: 17ch;
-  }
 }
 
-@media (min-width: 860px) and (max-height: 720px) {
-  .hero__float--a,
-  .hero__float--d {
-    display: none;
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .hero__actions .btn {
+    gap: 8px;
+    padding-inline: 18px;
+    font-size: 1.0625rem;
   }
 }
 

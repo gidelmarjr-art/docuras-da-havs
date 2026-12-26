@@ -8,7 +8,7 @@
 .final > p {
   max-width: 46ch;
   margin: 20px auto 28px;
-  font-size: 1.12rem;
+  font-size: var(--text-lead);
 }
 
 .final__actions {

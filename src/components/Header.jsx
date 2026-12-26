@@ -28,7 +28,7 @@ export default function Header() {
       setOpen(false);
       button?.focus();
     };
-    const wide = window.matchMedia('(min-width: 1080px)');
+    const wide = window.matchMedia('(min-width: 1180px)');
     const onWide = () => setOpen(false);
     window.addEventListener('keydown', onKey);
     wide.addEventListener('change', onWide);

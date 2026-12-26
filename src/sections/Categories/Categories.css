@@ -115,7 +115,12 @@
 
   .occasion {
     flex: none;
-    height: 230px;
+    height: 250px;
+  }
+
+  .occasion::after {
+    inset: 10% 0 0;
+    background: linear-gradient(to top, rgb(52 16 15 / 0.9), rgb(52 16 15 / 0.74) 52%, rgb(52 16 15 / 0));
   }
 
   .occasion__label {

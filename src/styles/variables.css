@@ -12,6 +12,10 @@
   --font-display: 'Caprasimo', 'Georgia', serif;
   --font-body: 'Work Sans', 'Segoe UI', sans-serif;
 
+  /* textos corridos: nada abaixo disso, a não ser o selo da Hero */
+  --text: 1.1875rem;
+  --text-lead: clamp(1.25rem, 1.6vw, 1.45rem);
+
   --gutter: clamp(20px, 3.2vw, 48px);
   --section: clamp(88px, 11vw, 168px);
   --radius: 28px;
@@ -34,7 +38,8 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text);
+  font-weight: 500;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -100,7 +105,7 @@ h1, h2, h3 {
 
 .section-head p {
   max-width: 54ch;
-  font-size: clamp(1.06rem, 1.3vw, 1.2rem);
+  font-size: var(--text-lead);
 }
 
 .sr-only {
@@ -121,7 +126,7 @@ h1, h2, h3 {
   padding: 12px 26px;
   border: 0;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 0.3s var(--ease), background-color 0.25s, color 0.25s;

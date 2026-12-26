@@ -23,7 +23,7 @@ export default function About() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.about__word',
-        { opacity: 0.22 },
+        { opacity: 0.4 },
         {
           opacity: 1, ease: 'none', stagger: 0.1,
           scrollTrigger: { trigger: '.about__statement', start: 'top 82%', end: 'bottom 48%', scrub: 0.4 },

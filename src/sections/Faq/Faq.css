@@ -72,7 +72,7 @@
 .faq details > p {
   max-width: 66ch;
   padding: 0 28px 28px;
-  font-size: 1.06rem;
+  font-size: var(--text);
   line-height: 1.6;
 }
 
@@ -92,7 +92,7 @@
   gap: 16px;
   margin-top: 44px;
   text-align: center;
-  font-size: 1.12rem;
+  font-size: var(--text-lead);
 }
 
 @media (hover: hover) {
