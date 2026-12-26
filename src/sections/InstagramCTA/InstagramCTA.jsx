@@ -1,49 +1,50 @@
-import { SITE } from '../../data/siteConfig';
-import { InstagramIcon, ArrowIcon } from '../../components/Icons';
-import boloHappyBirthday from '../../assets/images/bolo-happy-birthday.jpg';
-import boloSara40 from '../../assets/images/bolo-sara-40.jpg';
-import boloTemaBrasil from '../../assets/images/bolo-tema-brasil.jpg';
-import caixaDiaDasMaes from '../../assets/images/caixa-presente-dia-das-maes.jpg';
-import boloMargaridas from '../../assets/images/bolo-margaridas-abelhas.jpg';
+import { useEffect, useRef } from 'react';
+import { SITE, whatsappLink } from '../../data/siteConfig';
+import { InstagramIcon, WhatsAppIcon } from '../../components/Icons';
+import { SHOWCASE } from '../../data/showcase';
+import { gsap, reducedMotion, riseIn } from '../../lib/motion';
 import './InstagramCTA.css';
 
-const TILES = [boloHappyBirthday, boloSara40, boloTemaBrasil, caixaDiaDasMaes, boloMargaridas];
+const CAKES = ['floral', 'margaridas', 'jardim', 'casamento', 'pedrarias'].map((id) => SHOWCASE.find((c) => c.id === id));
 
 export default function InstagramCTA() {
-  return (
-    <section className="insta">
-      <div className="container insta__inner">
-        <div className="insta__text">
-          <span className="eyebrow eyebrow--on-dark">bastidores</span>
-          <h2 className="section-heading insta__heading">
-            O dia a dia do ateliê está no Instagram
-          </h2>
-          <p>
-            Processo, encomendas do mês e novidades de sabor a gente posta lá
-            primeiro. Segue pra não perder nada e mandar aquele direct com
-            a sua ideia.
-          </p>
-          <a className="btn btn-primary" href={SITE.instagramUrl} target="_blank" rel="noreferrer">
-            <InstagramIcon size={17} /> Seguir {SITE.instagramHandle} <ArrowIcon size={14} />
-          </a>
-        </div>
+  const root = useRef(null);
 
-        <div className="insta__tiles">
-          {TILES.map((src, i) => (
-            <a
-              key={i}
-              href={SITE.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="insta__tile"
-            >
-              <img src={src} alt="Foto do Instagram do ateliê" loading="lazy" />
-              <span className="insta__overlay">
-                <InstagramIcon size={20} />
-              </span>
-            </a>
-          ))}
-        </div>
+  useEffect(() => {
+    const undo = riseIn(root.current);
+    if (reducedMotion()) return undo;
+    const ctx = gsap.context(() => {
+      gsap.from('.final__cake', {
+        yPercent: 115,
+        rotate: (i) => (i - 2) * 9,
+        duration: 1.2,
+        ease: 'back.out(1.3)',
+        stagger: { each: 0.09, from: 'center' },
+        scrollTrigger: { trigger: '.final__cakes', start: 'top 92%', once: true },
+      });
+    }, root);
+    return () => {
+      ctx.revert();
+      undo();
+    };
+  }, []);
+
+  return (
+    <section className="final" ref={root}>
+      <h2 className="section-title" data-rise>Já tem a data da festa?</h2>
+      <p data-rise>Encomendas do mês, bastidores e novidades de sabor saem primeiro no Instagram.</p>
+      <div className="final__actions" data-rise>
+        <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noreferrer">
+          <WhatsAppIcon size={18} /> Garantir meu bolo
+        </a>
+        <a className="btn btn-soft" href={SITE.instagramUrl} target="_blank" rel="noreferrer">
+          <InstagramIcon size={18} /> {SITE.instagramHandle}
+        </a>
+      </div>
+      <div className="final__cakes" aria-hidden="true">
+        {CAKES.map((c) => (
+          <img className="final__cake" src={c.img} alt="" key={c.id} loading="lazy" />
+        ))}
       </div>
     </section>
   );

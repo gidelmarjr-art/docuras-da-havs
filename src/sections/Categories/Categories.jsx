@@ -1,37 +1,43 @@
-import { CATEGORY_CARDS } from '../../data/gallery';
+import { useEffect, useRef, useState } from 'react';
+import { OCCASIONS } from '../../data/gallery';
 import { ArrowIcon } from '../../components/Icons';
+import { riseIn } from '../../lib/motion';
 import './Categories.css';
 
-export default function Categories() {
-  return (
-    <section id="categorias" className="categories">
-      <div className="container">
-        <div className="categories__head">
-          <span className="eyebrow">o que fazemos</span>
-          <h2 className="section-heading">Cada encomenda começa com uma conversa</h2>
-          <p className="section-lede">
-            Conte a ocasião, as cores e o gosto de quem vai comemorar: o
-            resto é traduzido em açúcar, manteiga e muita paciência com o
-            saco de confeitar.
-          </p>
-        </div>
+export default function Categories({ onSelect }) {
+  const root = useRef(null);
+  const [open, setOpen] = useState(0);
 
-        <div className="categories__grid">
-          {CATEGORY_CARDS.map((c, i) => (
-            <a href="#galeria" key={c.slug} className={`cat-card cat-card--${i}`}>
-              <div className="cat-card__img">
-                <img src={c.img} alt={c.title} loading="lazy" />
-              </div>
-              <div className="cat-card__body">
-                <h3>{c.title}</h3>
-                <p>{c.desc}</p>
-                <span className="cat-card__link">
-                  Ver exemplos <ArrowIcon size={14} />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+  useEffect(() => riseIn(root.current), []);
+
+  return (
+    <section id="ocasioes" className="occasions" ref={root}>
+      <div className="occasions__head">
+        <h2 className="section-title" data-rise>Qual é a festa?</h2>
+        <p data-rise>
+          Conte a ocasião, as cores e o gosto de quem vai comemorar. Escolha uma
+          para ver o que já saiu do ateliê.
+        </p>
+      </div>
+
+      <div className="occasions__row" data-rise>
+        {OCCASIONS.map((o, i) => (
+          <button
+            type="button"
+            key={o.slug}
+            className={`occasion ${open === i ? 'is-open' : ''}`}
+            onMouseEnter={() => setOpen(i)}
+            onFocus={() => setOpen(i)}
+            onClick={() => onSelect(o.slug)}
+          >
+            <img src={o.img} alt="" loading="lazy" style={{ objectPosition: o.focus }} />
+            <span className="occasion__label">
+              <span className="occasion__title">{o.title}</span>
+              <span className="occasion__desc">{o.desc}</span>
+            </span>
+            <span className="occasion__go"><ArrowIcon size={24} /></span>
+          </button>
+        ))}
       </div>
     </section>
   );

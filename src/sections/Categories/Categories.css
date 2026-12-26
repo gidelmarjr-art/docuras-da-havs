@@ -1,118 +1,160 @@
-.categories {
-  padding: 100px 0 90px;
-  background: var(--cream);
+.occasions {
+  padding: var(--section) var(--gutter) 0;
 }
 
-.categories__head {
-  max-width: 640px;
-  margin-bottom: 56px;
-}
-
-.categories__head .eyebrow {
-  margin-bottom: 8px;
-}
-
-.categories__head h2 {
-  margin-bottom: 16px;
-}
-
-.categories__grid {
+.occasions__head {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: 20px 6vw;
+  margin-bottom: clamp(36px, 4.6vw, 68px);
 }
 
-.cat-card {
+.occasions__head p {
+  max-width: 44ch;
+  font-size: 1.12rem;
+}
+
+.occasions__row {
   display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-md);
+  gap: 12px;
+  height: clamp(420px, 66svh, 640px);
+}
+
+.occasion {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--paper);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  background: var(--wine);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  transition: flex-grow 0.8s var(--ease);
 }
 
-.cat-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 26px 40px -22px rgba(20, 24, 29, 0.4);
+.occasion.is-open {
+  flex-grow: 2.7;
 }
 
-.cat-card__img {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-}
-
-.cat-card__img img {
+.occasion img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--ease);
+  transition: transform 1.2s var(--ease);
 }
 
-.cat-card:hover .cat-card__img img {
-  transform: scale(1.06);
+.occasion.is-open img {
+  transform: scale(1.05);
 }
 
-.cat-card__body {
-  padding: 20px 20px 24px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.occasion::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, rgb(52 16 15 / 0.86), rgb(52 16 15 / 0));
 }
 
-.cat-card__body h3 {
+.occasion__label {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  bottom: 24px;
+  width: 380px;
+}
+
+.occasion__title {
+  display: block;
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--ganache);
-  margin-bottom: 8px;
+  font-size: clamp(1.5rem, 2.15vw, 2.4rem);
+  line-height: 1.05;
 }
 
-.cat-card__body p {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-  flex: 1;
+.occasion__desc {
+  display: block;
+  margin-top: 8px;
+  max-width: 34ch;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s, transform 0.5s var(--ease);
 }
 
-.cat-card__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 16px;
-  font-size: 0.82rem;
-  font-weight: 600;
+.occasion.is-open .occasion__desc {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.22s;
+}
+
+.occasion:not(.is-open) .occasion__label {
+  bottom: -24px;
+}
+
+.occasion__label {
+  transition: bottom 0.6s var(--ease);
+}
+
+.occasion__go {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  top: 20px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--cream);
   color: var(--wine);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease);
 }
 
-/* leve assimetria de cartaz — a segunda coluna "respira" mais alta */
-.cat-card--1 {
-  transform: translateY(26px);
+.occasion.is-open .occasion__go {
+  transform: scale(1);
 }
 
-.cat-card--1:hover {
-  transform: translateY(20px);
-}
-
-@media (max-width: 980px) {
-  .categories__grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 859px) {
+  .occasions__head {
+    grid-template-columns: 1fr;
   }
 
-  .cat-card--1 {
+  .occasions__row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .occasion {
+    flex: none;
+    height: 230px;
+  }
+
+  .occasion__label {
+    left: 20px;
+    right: 20px;
+    width: auto;
+  }
+
+  .occasion .occasion__label,
+  .occasion:not(.is-open) .occasion__label {
+    bottom: 18px;
+  }
+
+  .occasion .occasion__desc {
+    opacity: 1;
     transform: none;
   }
 
-  .cat-card--1:hover {
-    transform: translateY(-6px);
-  }
-}
-
-@media (max-width: 560px) {
-  .categories {
-    padding: 70px 0 60px;
-  }
-
-  .categories__grid {
-    grid-template-columns: 1fr;
+  .occasion__go,
+  .occasion.is-open .occasion__go {
+    width: 44px;
+    height: 44px;
+    right: 14px;
+    top: 14px;
+    transform: none;
   }
 }

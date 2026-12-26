@@ -15,7 +15,7 @@ import boloFloralDourado from '../assets/images/bolo-floral-rosa-dourado.jpg';
 import boloHappyBirthday from '../assets/images/bolo-happy-birthday.jpg';
 import boloSara40 from '../assets/images/bolo-sara-40.jpg';
 
-// Categorias usadas nos filtros da galeria e nas categorias em destaque
+// Categorias usadas nos filtros da galeria
 export const CATEGORIES = [
   { slug: 'todos', label: 'Todos' },
   { slug: 'aniversario', label: 'Aniversário' },
@@ -31,7 +31,6 @@ export const GALLERY = [
     title: 'Jardim de rosas',
     desc: 'Bolo aniversário com portal e trepadeira de rosas em buttercream',
     category: 'tematico',
-    size: 'tall',
   },
   {
     id: 'casamento',
@@ -39,7 +38,6 @@ export const GALLERY = [
     title: 'Três andares clássico',
     desc: 'Bolo de casamento em três andares, drapeados em buttercream branco',
     category: 'casamento',
-    size: 'tall',
   },
   {
     id: 'tema-brasil',
@@ -47,15 +45,13 @@ export const GALLERY = [
     title: 'Verde e amarelo',
     desc: 'Bolo temático seleção brasileira, degradê em buttercream',
     category: 'tematico',
-    size: 'wide',
   },
   {
     id: 'levi-brasil',
     src: boloLeviBrasil,
     title: 'Camisa 10',
-    desc: 'Bolo de mesversário com camisa da seleção em buttercream',
+    desc: 'Bolo de mesversário com a camisa da seleção em buttercream',
     category: 'aniversario',
-    size: 'normal',
   },
   {
     id: 'margaridas',
@@ -63,7 +59,6 @@ export const GALLERY = [
     title: 'Margaridas & abelhinhas',
     desc: 'Bolo pintado à mão com margaridas e trilha de abelhas',
     category: 'aniversario',
-    size: 'normal',
   },
   {
     id: 'classico-rosa',
@@ -71,7 +66,6 @@ export const GALLERY = [
     title: 'Laços & buquês',
     desc: 'Bolo clássico com drapeados, laços e buquês em buttercream rosa',
     category: 'casamento',
-    size: 'normal',
   },
   {
     id: 'laco-pink',
@@ -79,7 +73,6 @@ export const GALLERY = [
     title: 'Laço pink',
     desc: 'Bolo canelado com pérolas e laço de organza pink',
     category: 'aniversario',
-    size: 'tall',
   },
   {
     id: 'pedrarias',
@@ -87,7 +80,6 @@ export const GALLERY = [
     title: 'Pedraria colorida',
     desc: 'Bolo coberto com aplicação de pedrarias coloridas',
     category: 'aniversario',
-    size: 'normal',
   },
   {
     id: 'lacos-brancos',
@@ -95,7 +87,6 @@ export const GALLERY = [
     title: 'Laços de noiva',
     desc: 'Bolo branco com laços de organza e pérolas, para casamentos e bodas',
     category: 'casamento',
-    size: 'normal',
   },
   {
     id: 'floral-dourado',
@@ -103,7 +94,6 @@ export const GALLERY = [
     title: 'Pintura floral & folha de ouro',
     desc: 'Flores pintadas à mão com detalhes em folha de ouro comestível',
     category: 'aniversario',
-    size: 'wide',
   },
   {
     id: 'happy-birthday',
@@ -111,7 +101,6 @@ export const GALLERY = [
     title: 'Happy Birthday colorido',
     desc: 'Lettering colorido feito à mão em buttercream branco',
     category: 'aniversario',
-    size: 'normal',
   },
   {
     id: 'sara-40',
@@ -119,7 +108,6 @@ export const GALLERY = [
     title: 'Flores pintadas',
     desc: 'Bolo com flores pintadas à mão e topper personalizado',
     category: 'aniversario',
-    size: 'normal',
   },
   {
     id: 'dia-dos-pais',
@@ -127,7 +115,6 @@ export const GALLERY = [
     title: 'Caixas Dia dos Pais',
     desc: 'Mini bolos e brigadeiros temáticos em caixa presente',
     category: 'doces',
-    size: 'wide',
   },
   {
     id: 'dia-das-maes',
@@ -135,7 +122,6 @@ export const GALLERY = [
     title: 'Caixa Dia das Mães',
     desc: 'Mini bolo e brigadeiros florais em caixa presente com fita',
     category: 'doces',
-    size: 'normal',
   },
   {
     id: 'tablete-ferrero',
@@ -143,7 +129,6 @@ export const GALLERY = [
     title: 'Tablete Ferrero',
     desc: 'Tablete de chocolate ao leite com trufas e avelãs',
     category: 'doces',
-    size: 'normal',
   },
   {
     id: 'tablete-pistache',
@@ -151,33 +136,36 @@ export const GALLERY = [
     title: 'Tablete pistache',
     desc: 'Tablete de chocolate com ganache e brigadeiro de pistache',
     category: 'doces',
-    size: 'normal',
   },
 ];
 
-export const CATEGORY_CARDS = [
+export const OCCASIONS = [
   {
     slug: 'aniversario',
-    title: 'Bolos de aniversário',
+    title: 'Aniversário',
     desc: 'Temas, cores e personagens escolhidos por você, do smash cake aos 100 anos.',
-    img: boloFloralDourado,
+    img: boloMargaridas,
+    focus: '50% 38%',
   },
   {
     slug: 'casamento',
-    title: 'Bolos de casamento',
+    title: 'Casamento',
     desc: 'Andares, drapeados e sabores para o dia mais importante.',
     img: boloCasamento,
-  },
-  {
-    slug: 'doces',
-    title: 'Docinhos & caixas presente',
-    desc: 'Brigadeiros gourmet, tabletes e mini bolos para presentear.',
-    img: tableteFerrero,
+    focus: '50% 48%',
   },
   {
     slug: 'tematico',
-    title: 'Bolos temáticos',
-    desc: 'Pintura à mão, esculturas e cenários, sem limite pra criatividade.',
+    title: 'Temáticos',
+    desc: 'Pintura à mão, esculturas e cenários, sem limite para a criatividade.',
     img: boloJardimRosas,
+    focus: '50% 50%',
+  },
+  {
+    slug: 'doces',
+    title: 'Docinhos',
+    desc: 'Brigadeiros gourmet, tabletes e mini bolos em caixa para presentear.',
+    img: tableteFerrero,
+    focus: '46% 50%',
   },
 ];
