@@ -12,11 +12,11 @@ export default function Categories({ onSelect }) {
 
   return (
     <section id="ocasioes" className="occasions" ref={root}>
-      <div className="occasions__head">
+      <div className="section-head">
         <h2 className="section-title" data-rise>Qual é a festa?</h2>
         <p data-rise>
-          Conte a ocasião, as cores e o gosto de quem vai comemorar. Escolha uma
-          para ver o que já saiu do ateliê.
+          De um mesversário a um casamento, o bolo muda junto com a festa. Escolha a
+          ocasião para ver o que já saiu do ateliê.
         </p>
       </div>
 

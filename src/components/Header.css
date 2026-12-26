@@ -13,7 +13,7 @@
 
 .header.is-scrolled {
   height: 64px;
-  background: var(--cream);
+  background: var(--white);
 }
 
 .header__logo {
@@ -76,7 +76,7 @@
   }
 }
 
-@media (max-width: 959px) {
+@media (max-width: 1079px) {
   .header__nav,
   .header__cta {
     display: none;
@@ -95,7 +95,7 @@
     justify-content: space-between;
     padding: 104px var(--gutter) 32px;
     overflow-y: auto;
-    background: var(--pink);
+    background: var(--peach);
     visibility: hidden;
     clip-path: circle(0 at calc(100% - 42px) 38px);
     transition: clip-path 0.6s var(--ease), visibility 0s 0.6s;

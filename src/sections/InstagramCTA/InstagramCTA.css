@@ -1,7 +1,7 @@
 .final {
   padding: var(--section) var(--gutter) 0;
   overflow: hidden;
-  background: var(--peach);
+  background: var(--white);
   text-align: center;
 }
 
@@ -16,6 +16,10 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+}
+
+.final .btn-soft {
+  background: var(--peach-soft);
 }
 
 .final__cakes {
@@ -36,10 +40,6 @@
   position: relative;
   z-index: 2;
   width: 31%;
-}
-
-.final__cake:nth-child(4) {
-  width: 20%;
 }
 
 @media (max-width: 719px) {

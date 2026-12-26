@@ -22,12 +22,13 @@ export function riseIn(root) {
 
 export { gsap, ScrollTrigger };
 
-export function scrollToId(id) {
+export function scrollToId(id, behavior = 'smooth') {
   const el = document.getElementById(id);
   if (!el) return;
-  const offset = id === 'topo' ? 0 : 64;
+  // a vitrine ocupa a tela inteira e já reserva o espaço do menu
+  const offset = id === 'topo' || id === 'favoritos' ? 0 : 64;
   window.scrollTo({
     top: el.getBoundingClientRect().top + window.scrollY - offset,
-    behavior: reducedMotion() ? 'auto' : 'smooth',
+    behavior: reducedMotion() ? 'auto' : behavior,
   });
 }

@@ -1,10 +1,10 @@
 export const SITE = {
   name: "Doçuras da Hav's",
   tagline: 'Bolos e doces artesanais sob encomenda',
-  instagramUrl: 'https://www.instagram.com/docurasdahavs',
+  instagramUrl: 'https://www.instagram.com/docurasdahavs/',
   instagramHandle: '@docurasdahavs',
   whatsappNumber: '556199485448',
-  city: 'Brasília, DF',
+  city: 'Gama, Brasília DF',
   email: 'contato@docurasdahavs.com.br',
 };
 

@@ -3,8 +3,8 @@
   z-index: 1;
   overflow: hidden;
   padding: 14px 0;
-  background: var(--wine);
-  color: var(--cream);
+  background: var(--white);
+  color: var(--wine);
 }
 
 .marquee__track {

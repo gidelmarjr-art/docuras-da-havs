@@ -1,18 +1,19 @@
 .footer {
   padding: clamp(48px, 6vw, 88px) var(--gutter) 28px;
   overflow: hidden;
-  background: var(--wine);
-  color: var(--cream);
+  background: var(--peach);
 }
 
 .footer__row {
   display: grid;
-  grid-template-columns: 6fr 3fr 3fr;
-  gap: 36px;
+  justify-items: center;
+  gap: 30px;
+  text-align: center;
 }
 
 .footer__tagline {
-  max-width: 18ch;
+  color: var(--wine);
+  max-width: 24ch;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.3vw, 2.1rem);
   line-height: 1.12;
@@ -20,9 +21,10 @@
 
 .footer nav,
 .footer address {
-  display: grid;
-  justify-items: start;
-  align-content: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 28px;
   font-style: normal;
 }
 
@@ -39,7 +41,7 @@
   letter-spacing: -0.035em;
   text-align: center;
   white-space: nowrap;
-  color: var(--peach);
+  color: var(--wine);
 }
 
 .footer__legal {
@@ -48,16 +50,7 @@
 
 @media (hover: hover) {
   .footer a:hover {
-    color: var(--peach);
-  }
-}
-
-@media (max-width: 859px) {
-  .footer__row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer__tagline {
-    grid-column: 1 / -1;
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
 }

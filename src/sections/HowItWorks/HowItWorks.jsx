@@ -58,7 +58,7 @@ export default function HowItWorks() {
 
   return (
     <section id="pedir" className="order" ref={root}>
-      <div className="order__head">
+      <div className="section-head">
         <h2 className="section-title" data-rise>Monte o seu pedido</h2>
         <p data-rise>
           Marque as opções e a mensagem se escreve sozinha. Depois é só enviar pelo

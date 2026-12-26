@@ -1,6 +1,6 @@
 export default function PipedBorder({
   color = 'var(--wine)',
-  background = 'var(--cream)',
+  background = 'var(--white)',
   flip = false,
   height = 34,
 }) {

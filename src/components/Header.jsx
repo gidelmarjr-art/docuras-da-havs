@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { NAV } from '../data/nav';
 import { SITE, whatsappLink } from '../data/siteConfig';
 import { scrollToId } from '../lib/motion';
 import { WhatsAppIcon, MenuIcon, CloseIcon } from './Icons';
 import seal from '../assets/logo-selo.webp';
 import './Header.css';
 
-const LINKS = [
-  { id: 'favoritos', label: 'Favoritos' },
-  { id: 'ocasioes', label: 'Ocasiões' },
-  { id: 'galeria', label: 'Galeria' },
-  { id: 'sobre', label: 'Ateliê' },
-  { id: 'pedir', label: 'Como pedir' },
-];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +28,7 @@ export default function Header() {
       setOpen(false);
       button?.focus();
     };
-    const wide = window.matchMedia('(min-width: 960px)');
+    const wide = window.matchMedia('(min-width: 1080px)');
     const onWide = () => setOpen(false);
     window.addEventListener('keydown', onKey);
     wide.addEventListener('change', onWide);
@@ -48,9 +42,9 @@ export default function Header() {
   // navegação suave para qualquer âncora da página
   useEffect(() => {
     const onClick = (e) => {
-      const link = e.target.closest('a[href^="#"]');
+      const link = e.target.closest('a[href^="#"], a[href^="/#"]');
       if (!link || e.metaKey || e.ctrlKey) return;
-      const id = link.getAttribute('href').slice(1);
+      const id = link.hash.slice(1);
       if (!document.getElementById(id)) return;
       e.preventDefault();
       setOpen(false);
@@ -65,14 +59,14 @@ export default function Header() {
   return (
     <>
       <header className={`header ${scrolled && !open ? 'is-scrolled' : ''}`}>
-        <a href="#topo" className="header__logo" aria-label={`${SITE.name}, início`}>
+        <a href="/#topo" className="header__logo" aria-label={`${SITE.name}, início`}>
           <img src={seal} alt="" width="52" height="52" />
           <span>{SITE.name}</span>
         </a>
 
         <nav className="header__nav" aria-label="Principal">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`}>{l.label}</a>
+          {NAV.map((l) => (
+            <a key={l.href} href={l.href} aria-current={l.href === window.location.pathname ? 'page' : undefined}>{l.label}</a>
           ))}
         </nav>
 
@@ -96,8 +90,8 @@ export default function Header() {
       {/* fora do header: assim o painel sempre ocupa a tela inteira */}
       <div id="menu-mobile" className={`menu ${open ? 'is-open' : ''}`} inert={!open}>
         <nav aria-label="Menu">
-          {LINKS.map((l, i) => (
-            <a key={l.id} href={`#${l.id}`} style={{ '--i': i }}>{l.label}</a>
+          {NAV.map((l, i) => (
+            <a key={l.href} href={l.href} aria-current={l.href === window.location.pathname ? 'page' : undefined} style={{ '--i': i }}>{l.label}</a>
           ))}
         </nav>
         <div className="menu__foot">

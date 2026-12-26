@@ -1,19 +1,6 @@
 .order {
   padding: var(--section) var(--gutter);
-  background: var(--pink);
-}
-
-.order__head {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  align-items: end;
-  gap: 20px 6vw;
-  margin-bottom: clamp(32px, 4vw, 60px);
-}
-
-.order__head p {
-  max-width: 42ch;
-  font-size: 1.12rem;
+  background: var(--white);
 }
 
 .order__body {
@@ -32,7 +19,7 @@
 .order__form {
   display: grid;
   gap: 32px;
-  background: var(--cream);
+  background: var(--peach-soft);
 }
 
 .order__field {
@@ -76,7 +63,7 @@
   min-height: 46px;
   padding: 8px 18px;
   border-radius: 999px;
-  background: var(--peach-soft);
+  background: var(--white);
   font-weight: 500;
   transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ease);
 }
@@ -87,11 +74,11 @@
 
 .pick input:checked + span {
   background: var(--wine);
-  color: var(--cream);
+  color: var(--white);
 }
 
 .pick input:focus-visible + span {
-  outline: 3px solid var(--cobalt);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -113,13 +100,13 @@
 .order input[type='range']::-webkit-slider-runnable-track {
   height: 10px;
   border-radius: 5px;
-  background: linear-gradient(var(--wine), var(--wine)) 0 / var(--fill) 100% no-repeat var(--peach-soft);
+  background: linear-gradient(var(--wine), var(--wine)) 0 / var(--fill) 100% no-repeat var(--white);
 }
 
 .order input[type='range']::-moz-range-track {
   height: 10px;
   border-radius: 5px;
-  background: linear-gradient(var(--wine), var(--wine)) 0 / var(--fill) 100% no-repeat var(--peach-soft);
+  background: linear-gradient(var(--wine), var(--wine)) 0 / var(--fill) 100% no-repeat var(--white);
 }
 
 .order input[type='range']::-webkit-slider-thumb {
@@ -147,7 +134,7 @@
   padding: 12px 18px;
   border: 0;
   border-radius: 18px;
-  background: var(--peach-soft);
+  background: var(--white);
 }
 
 .order textarea {
@@ -165,7 +152,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  background: var(--cobalt);
+  background: var(--peach);
 }
 
 .bubble {
@@ -174,7 +161,7 @@
   width: min(100%, 420px);
   padding: 22px 24px;
   border-radius: 24px 24px 6px 24px;
-  background: #fff;
+  background: var(--white);
   font-size: 1.08rem;
 }
 
@@ -198,8 +185,6 @@
 
 .order__preview .btn {
   min-height: 60px;
-  background: var(--peach);
-  color: var(--ink);
   font-size: 1.1rem;
 }
 
@@ -208,6 +193,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 28px clamp(20px, 3vw, 48px);
   margin-top: clamp(44px, 5vw, 76px);
+  text-align: center;
 }
 
 .order__steps h3 {
@@ -217,7 +203,7 @@
 }
 
 .order__steps p {
-  margin-top: 8px;
+  margin: 8px auto 0;
   max-width: 30ch;
 }
 
@@ -225,14 +211,9 @@
   .pick:hover input:not(:checked) + span {
     background: var(--peach);
   }
-
-  .order__preview .btn:hover {
-    background: #fff;
-  }
 }
 
 @media (max-width: 959px) {
-  .order__head,
   .order__body {
     grid-template-columns: 1fr;
   }

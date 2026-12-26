@@ -1,14 +1,14 @@
-import margaridas from '../../assets/vitrine/bolo-margaridas-abelhas.webp';
-import jardim from '../../assets/vitrine/bolo-jardim-rosas.webp';
-import pedrarias from '../../assets/vitrine/bolo-pedrarias.webp';
+import lavandas from '../../assets/vitrine/lavandas.webp';
+import lilas from '../../assets/vitrine/vintage-lilas.webp';
+import natal from '../../assets/vitrine/vintage-natalino.webp';
 import './Marquee.css';
 
 const ITEMS = [
-  { text: 'Feito à mão', img: jardim },
-  { text: 'Sob encomenda', img: margaridas },
-  { text: 'Buttercream artesanal', img: pedrarias },
-  { text: 'Para toda ocasião', img: jardim },
-  { text: 'Brigadeiro gourmet', img: margaridas },
+  { text: 'Confeitaria afetiva', img: lilas },
+  { text: 'Sob encomenda', img: lavandas },
+  { text: 'Buttercream artesanal', img: natal },
+  { text: 'Para toda ocasião', img: lilas },
+  { text: 'Brigadeiro gourmet', img: lavandas },
 ];
 
 export default function Marquee() {

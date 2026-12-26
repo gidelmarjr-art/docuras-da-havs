@@ -7,6 +7,7 @@ import Categories from './sections/Categories/Categories';
 import Gallery from './sections/Gallery/Gallery';
 import About from './sections/About/About';
 import HowItWorks from './sections/HowItWorks/HowItWorks';
+import Faq from './sections/Faq/Faq';
 import InstagramCTA from './sections/InstagramCTA/InstagramCTA';
 import Footer from './sections/Footer/Footer';
 import { scrollToId } from './lib/motion';
@@ -26,6 +27,13 @@ export default function App() {
     if (jump) scrollToId('galeria');
   }, [jump]);
 
+  // quem chega da página Sobre por um link como /#galeria
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || id === 'topo') return;
+    document.fonts.ready.then(() => requestAnimationFrame(() => scrollToId(id, 'auto')));
+  }, []);
+
   return (
     <>
       <a className="skip" href="#favoritos">Pular para os bolos</a>
@@ -38,6 +46,7 @@ export default function App() {
         <Gallery active={category} onChange={setCategory} />
         <About />
         <HowItWorks />
+        <Faq />
         <InstagramCTA />
       </main>
       <Footer />

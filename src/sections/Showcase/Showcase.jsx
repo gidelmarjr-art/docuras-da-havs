@@ -72,7 +72,6 @@ export default function Showcase() {
       id="favoritos"
       className="showcase"
       ref={root}
-      style={{ '--field': cake.field }}
       aria-roledescription="carrossel"
       aria-labelledby="favoritos-titulo"
       onKeyDown={(e) => {

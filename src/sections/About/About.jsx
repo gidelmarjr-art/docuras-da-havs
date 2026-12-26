@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import lacos from '../../assets/images/bolo-lacos-brancos.jpg';
-import margaridas from '../../assets/images/bolo-margaridas-abelhas.jpg';
-import pistache from '../../assets/images/tablete-pistache.jpg';
+import lilas from '../../assets/images/vintage-lilas.webp';
+import lavandas from '../../assets/images/lavandas-jardim.webp';
+import doces from '../../assets/images/doces-finos-flores.webp';
 import { gsap, reducedMotion, riseIn } from '../../lib/motion';
 import './About.css';
 
@@ -9,9 +9,9 @@ const STATEMENT =
   'Primeiro o esboço, depois as cores, depois o recheio. Só então começam as horas de saco de confeitar, uma pétala de cada vez.';
 
 const FACTS = [
-  { title: 'Sob encomenda', text: 'Cada bolo é planejado com antecedência, sem produção em série.' },
-  { title: 'Projeto único', text: 'Cores, tema e tamanho são combinados com quem encomenda.' },
-  { title: 'Feito à mão', text: 'Pintura, texturas em buttercream, flores comestíveis e folha de ouro.' },
+  { title: 'Sob encomenda', text: 'Cada bolo é planejado com antecedência, sem produção em série e sem modelo repetido.' },
+  { title: 'Projeto único', text: 'Cores, tema, tamanho, massa e recheio são combinados com quem encomenda.' },
+  { title: 'Feito à mão', text: 'Pintura, babados e flores no bico, texturas em buttercream e folha de ouro comestível.' },
 ];
 
 export default function About() {
@@ -56,15 +56,28 @@ export default function About() {
         </span>
       </p>
 
+      <div className="about__text">
+        <p data-rise>
+          A Doçuras da Hav's é uma confeitaria afetiva e personalizada no Gama, no Distrito
+          Federal. Aqui o bolo começa pela conversa: quem vai comemorar, do que gosta, como vai ser
+          a festa e quantas pessoas vão estar na mesa.
+        </p>
+        <p data-rise>
+          Fazemos bolos de aniversário, mesversário e casamento, doces finos, bentô cakes e
+          criações para datas como Natal e Páscoa, sempre sob encomenda.
+        </p>
+        <a className="btn btn-primary" href="/sobre/" data-rise>Conheça o ateliê</a>
+      </div>
+
       <div className="about__photos">
         <figure className="about__photo">
-          <img src={lacos} alt="Bolo branco com laços de organza e pérolas" loading="lazy" />
+          <img src={lilas} alt="Bolo lilás com babados e pérolas" loading="lazy" />
         </figure>
         <figure className="about__photo">
-          <img src={margaridas} alt="Bolo amarelo com margaridas e abelhas, segurado em uma das mãos" loading="lazy" />
+          <img src={lavandas} alt="Bolo com lavandas e borboletas, segurado em uma das mãos em um jardim" loading="lazy" />
         </figure>
         <figure className="about__photo">
-          <img src={pistache} alt="Tablete de chocolate com brigadeiro de pistache na caixa" loading="lazy" />
+          <img src={doces} alt="Doces finos em forminhas de flor azul" loading="lazy" />
         </figure>
       </div>
 

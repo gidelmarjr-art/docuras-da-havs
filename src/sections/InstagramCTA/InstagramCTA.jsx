@@ -5,7 +5,7 @@ import { SHOWCASE } from '../../data/showcase';
 import { gsap, reducedMotion, riseIn } from '../../lib/motion';
 import './InstagramCTA.css';
 
-const CAKES = ['floral', 'margaridas', 'jardim', 'casamento', 'pedrarias'].map((id) => SHOWCASE.find((c) => c.id === id));
+const CAKES = ['azul', 'lavandas', 'lilas', 'perolas', 'natal'].map((id) => SHOWCASE.find((c) => c.id === id));
 
 export default function InstagramCTA() {
   const root = useRef(null);

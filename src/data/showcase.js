@@ -1,18 +1,19 @@
-import jardim from '../assets/vitrine/bolo-jardim-rosas.webp';
-import margaridas from '../assets/vitrine/bolo-margaridas-abelhas.webp';
-import pedrarias from '../assets/vitrine/bolo-pedrarias.webp';
-import laco from '../assets/vitrine/bolo-laco-pink.webp';
-import casamento from '../assets/vitrine/bolo-casamento-tres-andares.webp';
-import floral from '../assets/vitrine/bolo-floral-rosa-dourado.webp';
-import camisa from '../assets/vitrine/bolo-alt2.webp';
+import lilas from '../assets/vitrine/vintage-lilas.webp';
+import capitulo from '../assets/vitrine/capitulo-30.webp';
+import lavandas from '../assets/vitrine/lavandas.webp';
+import natal from '../assets/vitrine/vintage-natalino.webp';
+import perolas from '../assets/vitrine/rosa-perolas.webp';
+import azul from '../assets/vitrine/degrade-azul.webp';
+import laco from '../assets/vitrine/laco-organza.webp';
 
-/* word: nome gigante atrás do bolo. field: cor do fundo quando ele está na frente. */
+/* Bolos postados no Instagram entre setembro e dezembro de 2026.
+   word: nome gigante atrás do bolo. */
 export const SHOWCASE = [
-  { id: 'jardim', img: jardim, word: 'Jardim', title: 'Jardim de rosas', desc: 'Portal, janela e trepadeira de rosas em buttercream.', field: '#ffb9cf' },
-  { id: 'margaridas', img: margaridas, word: 'Colmeia', title: 'Margaridas e abelhinhas', desc: 'Margaridas em relevo e uma trilha de abelhas em volta do bolo.', field: '#8fc7ea' },
-  { id: 'casamento', img: casamento, word: 'Altar', title: 'Três andares clássico', desc: 'Drapeados e conchas em buttercream branco, para casamento.', field: '#a9bf8f' },
-  { id: 'laco', img: laco, word: 'Laço', title: 'Laço pink', desc: 'Canelado com pérolas, laço de organza e plaquinha com o nome.', field: '#f3a35c' },
-  { id: 'pedrarias', img: pedrarias, word: 'Joia', title: 'Pedraria colorida', desc: 'Coberto de pedras coloridas, cordões e pérolas.', field: '#f7cf52' },
-  { id: 'floral', img: floral, word: 'Pétala', title: 'Pintura floral e folha de ouro', desc: 'Flores feitas à mão com folha de ouro comestível.', field: '#c5abe6' },
-  { id: 'camisa', img: camisa, word: 'Golaço', title: 'Camisa 10', desc: 'Bolo de mesversário com a camisa da seleção em buttercream.', field: '#7fc4a0' },
+  { id: 'lilas', img: lilas, word: 'Lilás', title: 'Vintage lilás', desc: 'Babados feitos no bico, brilho e um colar de pérolas na base.' },
+  { id: 'capitulo', img: capitulo, word: 'Florada', title: 'Capítulo 30', desc: 'Rosas no topo e um jardim em buttercream subindo pela lateral.' },
+  { id: 'lavandas', img: lavandas, word: 'Lavanda', title: 'Campo de lavandas', desc: 'Hastes de lavanda no bico e borboletas pousadas, para um mesversário.' },
+  { id: 'natal', img: natal, word: 'Natal', title: 'Vintage natalino', desc: 'Bordas vermelhas, babados verdes e laços de cetim em toda a volta.' },
+  { id: 'perolas', img: perolas, word: 'Pérola', title: 'Rosa com pérolas', desc: 'Um tom só, borda em conchas e pérolas espalhadas à mão.' },
+  { id: 'azul', img: azul, word: 'Azul', title: 'Degradê azul', desc: 'Do azul profundo ao branco, com folha dourada e nome em relevo.' },
+  { id: 'laco', img: laco, word: 'Laço', title: 'Laço de organza', desc: 'Um laço enorme que desce em babados até a base de pérolas.' },
 ];

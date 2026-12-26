@@ -5,6 +5,8 @@ import { ArrowIcon, CloseIcon, WhatsAppIcon } from '../../components/Icons';
 import { gsap, reducedMotion, riseIn, ScrollTrigger } from '../../lib/motion';
 import './Gallery.css';
 
+const FIRST = 12;
+
 function useColumns() {
   const query = () => (window.matchMedia('(min-width: 1100px)').matches ? 4 : window.matchMedia('(min-width: 720px)').matches ? 3 : 2);
   const [columns, setColumns] = useState(query);
@@ -23,8 +25,10 @@ export default function Gallery({ active, onChange }) {
   const [zoom, setZoom] = useState(null);
   const count = useColumns();
 
-  const items = active === 'todos' ? GALLERY : GALLERY.filter((g) => g.category === active);
-  const columns = Array.from({ length: count }, (_, c) => items.filter((_item, i) => i % count === c));
+  const [all, setAll] = useState(false);
+  const items = GALLERY.filter((g) => active === 'todos' || (active === 'novidades' ? g.isNew : g.category === active));
+  const shown = all ? items : items.slice(0, FIRST);
+  const columns = Array.from({ length: count }, (_, c) => shown.filter((_item, i) => i % count === c));
   const photo = zoom === null ? null : items[zoom];
 
   useEffect(() => riseIn(root.current), []);
@@ -44,7 +48,7 @@ export default function Gallery({ active, onChange }) {
       tween.scrollTrigger?.kill();
       tween.kill();
     };
-  }, [active, count]);
+  }, [active, count, all]);
 
   const open = (item) => {
     setZoom(items.indexOf(item));
@@ -54,8 +58,9 @@ export default function Gallery({ active, onChange }) {
 
   return (
     <section id="galeria" className="gallery" ref={root}>
-      <div className="gallery__head">
+      <div className="section-head">
         <h2 className="section-title" data-rise>Já saíram do forno</h2>
+        <p data-rise>Trabalhos reais do ateliê, começando pelos mais recentes. Toque em uma foto para ver de perto e pedir um parecido.</p>
         <div className="gallery__filters" role="group" aria-label="Filtrar por ocasião" data-rise>
           {CATEGORIES.map((c) => (
             <button
@@ -76,13 +81,19 @@ export default function Gallery({ active, onChange }) {
           <div className="gallery__column" key={c}>
             {column.map((item) => (
               <button type="button" className="photo" key={item.id} onClick={() => open(item)}>
-                <img src={item.src} alt={item.desc} loading="lazy" onLoad={() => ScrollTrigger.update()} />
+                <img src={item.src} alt={item.desc} width={item.size[0]} height={item.size[1]} loading="lazy" />
                 <span className="photo__title">{item.title}</span>
               </button>
             ))}
           </div>
         ))}
       </div>
+
+      {!all && items.length > FIRST && (
+        <button type="button" className="btn btn-primary gallery__more" onClick={() => setAll(true)}>
+          Ver todas as {items.length} fotos
+        </button>
+      )}
 
       <dialog
         ref={dialog}

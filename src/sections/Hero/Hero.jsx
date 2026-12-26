@@ -3,8 +3,6 @@ import { gsap, ScrollTrigger, reducedMotion } from '../../lib/motion';
 import { SITE, whatsappLink } from '../../data/siteConfig';
 import { WhatsAppIcon } from '../../components/Icons';
 import Doily from '../../components/Doily';
-import rosaVinho from '../../assets/bolo/rosinha-vinho.webp';
-import rosaRosa from '../../assets/bolo/rosinha-rosa.webp';
 import rosaBranca from '../../assets/bolo/rosinha-branca.webp';
 import { FRAME, LAYERS, LIFT, drawCake, finalState, initialState, loadCake } from './cakeScene';
 import './Hero.css';
@@ -20,11 +18,11 @@ const CALLOUTS = [
 ];
 
 const FLOATS = [
-  { src: rosaVinho, cls: 'a', depth: 26 },
-  { src: rosaRosa, cls: 'b', depth: 40 },
+  { src: rosaBranca, cls: 'a', depth: 26 },
+  { src: rosaBranca, cls: 'b', depth: 40 },
   { src: rosaBranca, cls: 'c', depth: 18 },
-  { src: rosaRosa, cls: 'd', depth: 30 },
-  { src: rosaVinho, cls: 'e', depth: 46 },
+  { src: rosaBranca, cls: 'd', depth: 30 },
+  { src: rosaBranca, cls: 'e', depth: 46 },
 ];
 
 function buildIntro(state) {
@@ -251,7 +249,7 @@ export default function Hero() {
           <div className="hero__copy" ref={copyRef}>
             <h1 className="hero__title hero__rise">Bolos que viram memória</h1>
             <p className="hero__lede hero__rise">
-              Bolos e doces artesanais em Brasília, desenhados do zero para a sua festa.
+              Confeitaria afetiva e personalizada no Gama, DF. Cada bolo é desenhado do zero para a sua festa.
             </p>
             <div className="hero__actions hero__rise">
               <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noreferrer">

@@ -5,11 +5,11 @@
   min-height: max(100svh, 680px);
   padding: clamp(72px, 10svh, 104px) 0 clamp(32px, 5svh, 56px);
   overflow: hidden;
-  background: var(--field);
-  transition: background-color 0.7s var(--ease);
+  background: var(--peach);
 }
 
 .showcase__title {
+  color: var(--wine);
   padding: 0 var(--gutter);
   text-align: center;
   font-size: clamp(1.7rem, 3.3vw, 3rem);
@@ -42,7 +42,7 @@
   font-size: min(calc(150vw / var(--n)), 25vw, 46svh);
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--white);
 }
 
 .showcase__word span {
@@ -110,6 +110,7 @@
 }
 
 .showcase__info h3 {
+  color: var(--wine);
   font-size: clamp(1.4rem, 2.1vw, 1.9rem);
   line-height: 1.1;
 }
@@ -141,7 +142,7 @@
 @media (hover: hover) {
   .showcase__arrow:hover {
     background: var(--wine);
-    color: var(--cream);
+    color: var(--white);
   }
 
   .showcase__cake:not(.is-front) {

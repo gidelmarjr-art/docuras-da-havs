@@ -67,9 +67,9 @@
 }
 
 .hero__title {
+  color: var(--wine);
   font-size: clamp(1.9rem, 3.1vw, 3.2rem);
   line-height: 1.04;
-  color: var(--ink);
 }
 
 .hero__lede {
@@ -93,6 +93,7 @@
 }
 
 .hero__note strong {
+  color: var(--wine);
   display: block;
   font-family: var(--font-display);
   font-weight: 400;
@@ -107,7 +108,7 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  color: var(--cream);
+  color: var(--white);
   transform: rotate(-9deg);
 }
 
@@ -309,6 +310,24 @@
   /* no celular as camadas ficam próximas demais para levar descrição */
   .callout__text > span {
     display: none;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1240px) {
+  .hero__float--a,
+  .hero__float--b,
+  .hero__float--d {
+    display: none;
+  }
+
+  .hero__badge {
+    left: auto;
+    right: var(--gutter);
+    top: 48svh;
+  }
+
+  .hero__note {
+    max-width: 17ch;
   }
 }
 

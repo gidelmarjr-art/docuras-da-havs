@@ -2,19 +2,16 @@
   padding: var(--section) var(--gutter);
 }
 
-.gallery__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 40px;
-  margin-bottom: clamp(28px, 3.6vw, 52px);
-}
-
 .gallery__filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
+}
+
+.gallery__more {
+  display: flex;
+  margin: 36px auto 0;
 }
 
 .chip {
@@ -34,7 +31,7 @@
 
 .chip.is-on {
   background: var(--wine);
-  color: var(--cream);
+  color: var(--white);
 }
 
 .gallery__grid {
@@ -75,7 +72,7 @@
   max-width: calc(100% - 24px);
   padding: 8px 16px;
   border-radius: 999px;
-  background: var(--cream);
+  background: var(--white);
   color: var(--wine);
   font-weight: 600;
   text-align: left;
@@ -112,7 +109,7 @@
   border: 0;
   border-radius: var(--radius);
   overflow: hidden auto;
-  background: var(--cream);
+  background: var(--white);
   color: var(--ink);
 }
 
