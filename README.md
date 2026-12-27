@@ -85,58 +85,6 @@ Exemplo, o pedido da foto acima:
 
 O site não mostra preços. O valor depende do projeto e é passado na conversa.
 
-## Como rodar
-
-É preciso ter o Node.js instalado, na versão 20.19 ou na 22.12 em diante.
-
-```bash
-npm install
-npm run dev
-```
-
-O terminal mostra o endereço, que costuma ser `http://localhost:5173`. A página Sobre fica em `/sobre/`.
-
-| Comando           | O que faz                                           |
-| ----------------- | --------------------------------------------------- |
-| `npm run dev`     | Abre o site no computador e atualiza a cada mudança |
-| `npm run lint`    | Procura erros no código                             |
-| `npm run build`   | Gera a versão final na pasta `dist/`                |
-| `npm run preview` | Mostra a versão final antes de publicar             |
-
-## Como mudar o conteúdo
-
-| O que mudar                                 | Onde                                     |
-| ------------------------------------------- | ---------------------------------------- |
-| WhatsApp, Instagram, e-mail e cidade        | `src/data/siteConfig.js`                 |
-| Fotos, filtros e ocasiões da galeria        | `src/data/gallery.js`                    |
-| Bolos dos favoritos                         | `src/data/showcase.js`                   |
-| Perguntas e respostas                       | `src/data/faq.js`                        |
-| Links do menu e do rodapé                   | `src/data/nav.js`                        |
-| Opções e etapas do pedido                   | `src/sections/HowItWorks/HowItWorks.jsx` |
-| Textos da página Sobre                      | `src/pages/AboutPage.jsx`                |
-| Cores e tamanhos de texto                   | `src/styles/variables.css`               |
-| Título e descrição para o Google e as redes | `index.html` e `sobre/index.html`        |
-
-### Colocar uma foto nova na galeria
-
-1. Salve a imagem em `src/assets/images/`, de preferência em WebP e com 1000 px de largura.
-2. Importe a imagem no topo de `src/data/gallery.js`.
-3. Acrescente um item no começo da lista `GALLERY`:
-
-```js
-{
-  id: 'novo-bolo',
-  src: novoBolo,
-  size: [1000, 1111], // largura e altura da imagem
-  title: 'Nome do bolo',
-  desc: 'O que aparece na foto',
-  category: 'aniversario', // aniversario, casamento, tematico ou doces
-  isNew: true, // mostra no filtro Novidades
-},
-```
-
-Os favoritos usam fotos com o fundo recortado, que ficam em `src/assets/vitrine/`.
-
 ## Como o projeto é organizado
 
 ```
@@ -181,13 +129,3 @@ docs/             Fotos deste README
 - **Duas páginas:** `vite.config.js` gera a inicial e a Sobre como páginas separadas, cada uma com título e descrição próprios. Links como `/#galeria` funcionam nas duas.
 - **Pedido:** `whatsappLink`, em `src/data/siteConfig.js`, transforma a mensagem em um link do WhatsApp. O site não tem servidor de pedidos, banco de dados nem pagamento.
 - **Acessibilidade:** quem prefere menos movimento no aparelho vê o site sem as animações de entrada e de rolagem. Há também atalho para o conteúdo, carrossel e fotos pelo teclado e textos alternativos nas imagens.
-
-## Antes de publicar
-
-- [ ] Confirmar com o ateliê as respostas sobre prazo, pagamento, entrega e alergias, em `src/data/faq.js`.
-- [ ] Confirmar a autorização para usar as fotos de bolos com nomes de crianças.
-- [ ] Conferir se o WhatsApp e o e-mail de `src/data/siteConfig.js` estão ativos.
-- [ ] Rodar `npm run lint` e `npm run build` sem erros.
-- [ ] Abrir as duas páginas no celular e enviar um pedido de teste.
-
-A Vercel publica o site a cada envio para a branch `main`.
